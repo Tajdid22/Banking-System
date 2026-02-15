@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Banking System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex flex-col">
+
+    <nav class="bg-white/20 backdrop-blur-lg shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center text-white">
+            <h1 class="text-2xl font-bold tracking-wide">🏦 My Bank</h1>
+            <div class="flex gap-8 font-medium">
+                <h1 class="hover:text-yellow-300 cursor-pointer transition">Transaction</h1>
+                <h1 class="hover:text-yellow-300 cursor-pointer transition">Secure Banking</h1>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="flex-grow flex items-center justify-center p-6">
+
+        <div class="w-full max-w-4xl bg-white/20 backdrop-blur-xl text-white p-10 rounded-3xl shadow-2xl">
+
+            <div class="text-center mb-10">
+                <h2 class="text-lg uppercase tracking-widest opacity-80">Current Balance</h2>
+                <p id="balance" class="text-5xl font-bold text-yellow-300 mt-4">৳ 0</p>
+            </div>
+
+            
+            <div class="grid md:grid-cols-2 gap-8">
+
+                
+                <div class="bg-white/10 p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+                    <h3 class="text-lg font-semibold mb-4">➕ Add Money</h3>
+                    <input id="depositAmount" type="number" placeholder="Enter amount"
+                        class="w-full p-3 rounded-lg text-black mb-4 focus:outline-none focus:ring-2 focus:ring-green-400"/>
+
+                    <button onclick="addMoney()"
+                        class="w-full bg-green-500 py-3 rounded-lg font-semibold hover:bg-green-600 transition">
+                        Deposit
+                    </button>
+                </div>
+
+                
+                <div class="bg-white/10 p-6 rounded-2xl shadow-lg hover:scale-105 transition">
+                    <h3 class="text-lg font-semibold mb-4">➖ Withdraw Money</h3>
+                    <input id="withdrawAmount" type="number" placeholder="Enter amount"
+                        class="w-full p-3 rounded-lg text-black mb-4 focus:outline-none focus:ring-2 focus:ring-red-400"/>
+
+                    <button onclick="withdrawMoney()"
+                        class="w-full bg-red-500 py-3 rounded-lg font-semibold hover:bg-red-600 transition">
+                        Withdraw
+                    </button>
+                </div>
+
+            </div>
+
+            
+            <div class="mt-12">
+                <h3 class="text-xl font-semibold mb-6">📜 Transaction History</h3>
+                <ul id="history" class="space-y-3 max-h-60 overflow-y-auto">
+                </ul>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-black/40 text-white text-center py-4">
+        &copy; 2025 My Bank. All rights reserved.
+    </footer>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
